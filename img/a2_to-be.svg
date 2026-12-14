@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1322" height="595" viewBox="0 0 1322 595" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1322" height="595" fill="#fff"/>
+<rect x="1" y="10" width="1320" height="515" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="30" y1="10" x2="30" y2="525" stroke="#000" stroke-width="1.5"/>
+<text x="20" y="267" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 20 267)">Клиника (TO-BE), блок A2</text>
+<line x1="60" y1="10" x2="60" y2="140" stroke="#000" stroke-width="1"/>
+<text x="50" y="75" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 50 75)">Пациент</text>
+<line x1="30" y1="140" x2="1321" y2="140" stroke="#000" stroke-width="1"/>
+<line x1="60" y1="140" x2="60" y2="350" stroke="#000" stroke-width="1"/>
+<text x="50" y="245" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 50 245)">МИС (облако)</text>
+<line x1="30" y1="350" x2="1321" y2="350" stroke="#000" stroke-width="1"/>
+<line x1="60" y1="350" x2="60" y2="525" stroke="#000" stroke-width="1"/>
+<text x="50" y="437" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 50 437)">Администратор</text>
+<polyline points="245.0,64.0 245.0,257.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2,3"/>
+<polyline points="860.0,64.0 860.0,162.0" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2,3"/>
+<polyline points="128.0,290.0 170.0,290.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="320.0,290.0 345.0,290.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="395.0,290.0 445.0,290.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="495.0,290.0 600.0,290.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="498.0" y="283.0" font-size="12" text-anchor="start">Подтвердил</text>
+<polyline points="750.0,290.0 807.0,290.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="470.0,265.0 470.0,195.0 600.0,195.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="462.0" y="232.5" font-size="12" text-anchor="end">Отменил или перенёс</text>
+<polyline points="750.0,195.0 785.0,195.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="935.0,195.0 1045.0,195.0 1045.0,123.6" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="1120.0,90.6 1177.0,90.6" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="470.0,315.0 470.0,420.0 545.0,420.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="462.0" y="408.0" font-size="12" text-anchor="end">Нет ответа за 3 ч</text>
+<polyline points="695.0,420.0 745.0,420.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<polyline points="795.0,420.0 872.0,420.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="810.0" y="413.0" font-size="12" text-anchor="middle">Нет</text>
+<polyline points="770.0,445.0 770.0,475.0 370.0,475.0 370.0,315.0" fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="776.0" y="465.0" font-size="12" text-anchor="start">Да</text>
+<circle cx="110.0" cy="290.0" r="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="110.0" cy="290.0" r="11" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<path d="M110.0,283.0 L110.0,290.0 L116.0,293.0" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="110.0" y="322.0" font-size="12" text-anchor="middle">За 24 ч до</text>
+<text x="110.0" y="336.0" font-size="12" text-anchor="middle">приёма</text>
+<rect x="170.0" y="257.0" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="185.0" y1="268.0" x2="188.0" y2="268.0" stroke="#000" stroke-width="2.2"/>
+<line x1="183.8" y1="270.8" x2="185.9" y2="272.9" stroke="#000" stroke-width="2.2"/>
+<line x1="181.0" y1="272.0" x2="181.0" y2="275.0" stroke="#000" stroke-width="2.2"/>
+<line x1="178.2" y1="270.8" x2="176.1" y2="272.9" stroke="#000" stroke-width="2.2"/>
+<line x1="177.0" y1="268.0" x2="174.0" y2="268.0" stroke="#000" stroke-width="2.2"/>
+<line x1="178.2" y1="265.2" x2="176.1" y2="263.1" stroke="#000" stroke-width="2.2"/>
+<line x1="181.0" y1="264.0" x2="181.0" y2="261.0" stroke="#000" stroke-width="2.2"/>
+<line x1="183.8" y1="265.2" x2="185.9" y2="263.1" stroke="#000" stroke-width="2.2"/>
+<circle cx="181.0" cy="268.0" r="4.6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<circle cx="181.0" cy="268.0" r="1.6" fill="#000"/>
+<text x="245.0" y="274.0" font-size="13" text-anchor="middle">Отправить SMS с</text>
+<text x="245.0" y="289.0" font-size="13" text-anchor="middle">кнопками</text>
+<text x="245.0" y="304.0" font-size="13" text-anchor="middle">«Подтвердить» и</text>
+<text x="245.0" y="319.0" font-size="13" text-anchor="middle">«Перенести»</text>
+<path d="M370.0,265.0 L395.0,290.0 L370.0,315.0 L345.0,290.0 z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<path d="M362.5,282.5 L377.5,297.5 M362.5,297.5 L377.5,282.5" stroke="#000" stroke-width="3"/>
+<path d="M470.0,265.0 L495.0,290.0 L470.0,315.0 L445.0,290.0 z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<path d="M462.5,282.5 L477.5,297.5 M462.5,297.5 L477.5,282.5" stroke="#000" stroke-width="3"/>
+<text x="532.0" y="257.0" font-size="12" text-anchor="middle">Ответ пациента?</text>
+<rect x="600.0" y="257.0" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="615.0" y1="268.0" x2="618.0" y2="268.0" stroke="#000" stroke-width="2.2"/>
+<line x1="613.8" y1="270.8" x2="615.9" y2="272.9" stroke="#000" stroke-width="2.2"/>
+<line x1="611.0" y1="272.0" x2="611.0" y2="275.0" stroke="#000" stroke-width="2.2"/>
+<line x1="608.2" y1="270.8" x2="606.1" y2="272.9" stroke="#000" stroke-width="2.2"/>
+<line x1="607.0" y1="268.0" x2="604.0" y2="268.0" stroke="#000" stroke-width="2.2"/>
+<line x1="608.2" y1="265.2" x2="606.1" y2="263.1" stroke="#000" stroke-width="2.2"/>
+<line x1="611.0" y1="264.0" x2="611.0" y2="261.0" stroke="#000" stroke-width="2.2"/>
+<line x1="613.8" y1="265.2" x2="615.9" y2="263.1" stroke="#000" stroke-width="2.2"/>
+<circle cx="611.0" cy="268.0" r="4.6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<circle cx="611.0" cy="268.0" r="1.6" fill="#000"/>
+<text x="675.0" y="289.0" font-size="13" text-anchor="middle">Отметить визит</text>
+<text x="675.0" y="304.0" font-size="13" text-anchor="middle">подтверждённым</text>
+<circle cx="825.0" cy="290.0" r="17" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="825.0" y="322.0" font-size="12" text-anchor="middle">Визит</text>
+<text x="825.0" y="336.0" font-size="12" text-anchor="middle">подтверждён</text>
+<rect x="600.0" y="162.0" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="615.0" y1="173.0" x2="618.0" y2="173.0" stroke="#000" stroke-width="2.2"/>
+<line x1="613.8" y1="175.8" x2="615.9" y2="177.9" stroke="#000" stroke-width="2.2"/>
+<line x1="611.0" y1="177.0" x2="611.0" y2="180.0" stroke="#000" stroke-width="2.2"/>
+<line x1="608.2" y1="175.8" x2="606.1" y2="177.9" stroke="#000" stroke-width="2.2"/>
+<line x1="607.0" y1="173.0" x2="604.0" y2="173.0" stroke="#000" stroke-width="2.2"/>
+<line x1="608.2" y1="170.2" x2="606.1" y2="168.1" stroke="#000" stroke-width="2.2"/>
+<line x1="611.0" y1="169.0" x2="611.0" y2="166.0" stroke="#000" stroke-width="2.2"/>
+<line x1="613.8" y1="170.2" x2="615.9" y2="168.1" stroke="#000" stroke-width="2.2"/>
+<circle cx="611.0" cy="173.0" r="4.6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<circle cx="611.0" cy="173.0" r="1.6" fill="#000"/>
+<text x="675.0" y="194.0" font-size="13" text-anchor="middle">Освободить время</text>
+<text x="675.0" y="209.0" font-size="13" text-anchor="middle">в расписании</text>
+<rect x="785.0" y="162.0" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="800.0" y1="173.0" x2="803.0" y2="173.0" stroke="#000" stroke-width="2.2"/>
+<line x1="798.8" y1="175.8" x2="800.9" y2="177.9" stroke="#000" stroke-width="2.2"/>
+<line x1="796.0" y1="177.0" x2="796.0" y2="180.0" stroke="#000" stroke-width="2.2"/>
+<line x1="793.2" y1="175.8" x2="791.1" y2="177.9" stroke="#000" stroke-width="2.2"/>
+<line x1="792.0" y1="173.0" x2="789.0" y2="173.0" stroke="#000" stroke-width="2.2"/>
+<line x1="793.2" y1="170.2" x2="791.1" y2="168.1" stroke="#000" stroke-width="2.2"/>
+<line x1="796.0" y1="169.0" x2="796.0" y2="166.0" stroke="#000" stroke-width="2.2"/>
+<line x1="798.8" y1="170.2" x2="800.9" y2="168.1" stroke="#000" stroke-width="2.2"/>
+<circle cx="796.0" cy="173.0" r="4.6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<circle cx="796.0" cy="173.0" r="1.6" fill="#000"/>
+<text x="860.0" y="186.5" font-size="13" text-anchor="middle">Предложить время</text>
+<text x="860.0" y="201.5" font-size="13" text-anchor="middle">пациентам из</text>
+<text x="860.0" y="216.5" font-size="13" text-anchor="middle">листа ожидания</text>
+<rect x="970.0" y="57.6" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="981.0" cy="65.6" r="3.3" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M975.0,75.6 a6,5 0 0 1 12,0 v3 h-12 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="1045.0" y="82.1" font-size="13" text-anchor="middle">Записаться на</text>
+<text x="1045.0" y="97.1" font-size="13" text-anchor="middle">освободившееся</text>
+<text x="1045.0" y="112.1" font-size="13" text-anchor="middle">время по ссылке</text>
+<circle cx="1195.0" cy="90.6" r="17" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="1195.0" y="122.6" font-size="12" text-anchor="middle">Время снова</text>
+<text x="1195.0" y="136.6" font-size="12" text-anchor="middle">занято</text>
+<rect x="545.0" y="387.0" width="150" height="66" rx="9" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="556.0" cy="395.0" r="3.3" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M550.0,405.0 a6,5 0 0 1 12,0 v3 h-12 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="620.0" y="411.5" font-size="13" text-anchor="middle">Позвонить</text>
+<text x="620.0" y="426.5" font-size="13" text-anchor="middle">пациенту, внести</text>
+<text x="620.0" y="441.5" font-size="13" text-anchor="middle">ответ в МИС</text>
+<path d="M770.0,395.0 L795.0,420.0 L770.0,445.0 L745.0,420.0 z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<path d="M762.5,412.5 L777.5,427.5 M762.5,427.5 L777.5,412.5" stroke="#000" stroke-width="3"/>
+<text x="770.0" y="387.0" font-size="12" text-anchor="middle">Дозвонился?</text>
+<circle cx="890.0" cy="420.0" r="17" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="890.0" y="452.0" font-size="12" text-anchor="middle">Подтверждения</text>
+<text x="890.0" y="466.0" font-size="12" text-anchor="middle">нет</text>
+<path d="M190.0,18.0 h-10 v46 h10" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="186.0" y="33.0" font-size="12" font-style="italic">Пациент отвечает по ссылке из SMS. Новое время</text>
+<text x="186.0" y="47.0" font-size="12" font-style="italic">при переносе он выбирает сам (блок A1)</text>
+<path d="M665.0,18.0 h-10 v46 h10" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="661.0" y="33.0" font-size="12" font-style="italic">П4: напоминание получает каждый,</text>
+<text x="661.0" y="47.0" font-size="12" font-style="italic">освободившееся время сразу уходит листу</text>
+<text x="661.0" y="61.0" font-size="12" font-style="italic">ожидания</text>
+<circle cx="40" cy="543" r="9" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="55.0" y="547.0" font-size="12">начальное событие</text>
+<circle cx="180" cy="543" r="8" fill="#fff" stroke="#000" stroke-width="3.5"/>
+<text x="195.0" y="547.0" font-size="12">конечное событие</text>
+<circle cx="315" cy="543" r="9" fill="#fff" stroke="#000" stroke-width="1.3"/><path d="M315,538 L315,543 L319,545" fill="none" stroke="#000" stroke-width="1.1"/>
+<text x="330.0" y="547.0" font-size="12">начало по таймеру</text>
+<path d="M460,533 l10,10 l-10,10 l-10,-10 z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="476.0" y="547.0" font-size="12">исключающий шлюз</text>
+<rect x="608" y="534" width="28" height="18" rx="4" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="642.0" y="547.0" font-size="12">задача</text>
+<polyline points="696,543 726,543" stroke="#000" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="732.0" y="547.0" font-size="12">поток управления</text>
+<polyline points="846,543 876,543" stroke="#000" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="882.0" y="547.0" font-size="12">связь с комментарием</text>
+<line x1="44.0" y1="569.0" x2="47.0" y2="569.0" stroke="#000" stroke-width="2.2"/>
+<line x1="42.8" y1="571.8" x2="44.9" y2="573.9" stroke="#000" stroke-width="2.2"/>
+<line x1="40.0" y1="573.0" x2="40.0" y2="576.0" stroke="#000" stroke-width="2.2"/>
+<line x1="37.2" y1="571.8" x2="35.1" y2="573.9" stroke="#000" stroke-width="2.2"/>
+<line x1="36.0" y1="569.0" x2="33.0" y2="569.0" stroke="#000" stroke-width="2.2"/>
+<line x1="37.2" y1="566.2" x2="35.1" y2="564.1" stroke="#000" stroke-width="2.2"/>
+<line x1="40.0" y1="565.0" x2="40.0" y2="562.0" stroke="#000" stroke-width="2.2"/>
+<line x1="42.8" y1="566.2" x2="44.9" y2="564.1" stroke="#000" stroke-width="2.2"/>
+<circle cx="40.0" cy="569.0" r="4.6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="55" y="573" font-size="12">сервисная задача (выполняет система автоматически)</text>
+<circle cx="420.0" cy="565.0" r="3.3" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<path d="M414.0,575.0 a6,5 0 0 1 12,0 v3 h-12 z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="435" y="573" font-size="12">пользовательская задача (человек работает в системе)</text>
+<rect x="808" y="560" width="28" height="18" rx="4" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="842" y="573" font-size="12">задача без значка выполняется вручную</text>
+</svg>
