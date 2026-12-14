@@ -1,0 +1,45 @@
+digraph C4Container {
+  graph [rankdir=TB];
+  graph [fontname="Liberation Sans", fontsize=12, nodesep=0.6, ranksep=0.9, pad=0.3, bgcolor="white"];
+  node [fontname="Liberation Sans", fontsize=12];
+  edge [fontname="Liberation Sans", fontsize=11, color="#000000", arrowsize=0.8, penwidth=1.1];
+  pat [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Пациент</b><br/><font point-size="10">[Персона]</font><br/><br/>Записывается и отвечает<br/>на напоминания>];
+  staff [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Сотрудники клиники</b><br/><font point-size="10">[Персона]</font><br/><br/>Администраторы, врачи,<br/>руководитель>];
+  site [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Сайт клиники</b><br/><font point-size="10">[Система]</font><br/><br/>Страница с виджетом>];
+  agg [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Агрегаторы</b><br/><font point-size="10">[Система]</font><br/><br/>ПроДокторов, СберЗдоровье>];
+  tel [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>IP-телефония</b><br/><font point-size="10">[Система]</font><br/><br/>Звонки в регистратуру>];
+  subgraph cluster_mis {
+    label=<<b>МИС клиники</b><br/><font point-size="10">[облако поставщика, ЦОД в РФ]</font>>;
+    style=dashed; penwidth=1.6; fontsize=13; margin=18; labelloc=b;
+  widget [shape=box, style="filled", fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.12", label=<<b>Виджет онлайн-записи</b><br/><font point-size="10">[Контейнер: JavaScript]</font><br/><br/>Показывает свободное время,<br/>создаёт запись>];
+  web [shape=box, style="filled", fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.12", label=<<b>Веб-приложение МИС</b><br/><font point-size="10">[Контейнер: веб-приложение в браузере]</font><br/><br/>Рабочие места регистратуры,<br/>врача и руководителя>];
+  api [shape=box, style="filled", fillcolor="#ffffff", penwidth=2.6, margin="0.2,0.12", label=<<b>Сервер приложений</b><br/><font point-size="10">[Контейнер: API, бэкенд]</font><br/><br/>Запись и расписание, ЭМК,<br/>отчёты, роли и журнал>];
+  notif [shape=box, style="filled", fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.12", label=<<b>Сервис уведомлений</b><br/><font point-size="10">[Контейнер: фоновый процесс]</font><br/><br/>Подтверждения, напоминания<br/>за 24 ч, лист ожидания>];
+  integ [shape=box, style="filled", fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.12", label=<<b>Сервис интеграций</b><br/><font point-size="10">[Контейнер: шлюз обмена]</font><br/><br/>Обмен с агрегаторами,<br/>ЕГИСЗ, кассой, телефонией>];
+    db [shape=cylinder, style=filled, fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.1", label=<<b>База данных</b><br/><font point-size="10">[Контейнер: PostgreSQL]</font><br/><br/>Пациенты, расписание, записи,<br/>визиты, журнал действий>];
+    files [shape=cylinder, style=filled, fillcolor="#ffffff", penwidth=1.4, margin="0.2,0.1", label=<<b>Файловое хранилище</b><br/><font point-size="10">[Контейнер: объектное хранилище]</font><br/><br/>ЭМД и договоры в PDF>];
+    {rank=same; widget; web;}
+    {rank=same; notif; integ;}
+    {rank=same; db; files;}
+  }
+  sms [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>SMS-шлюз</b><br/><font point-size="10">[Система]</font><br/><br/>Доставка SMS>];
+  egisz [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>ЕГИСЗ</b><br/><font point-size="10">[Система]</font><br/><br/>Приём ЭМД>];
+  kassa [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Онлайн-касса и ОФД</b><br/><font point-size="10">[Система]</font><br/><br/>Чеки>];
+  {rank=same; pat; staff;}
+  {rank=same; sms; egisz; kassa;}
+  pat -> site [label=<открывает>];
+  site -> widget [label=<встраивает>];
+  staff -> web [label=<работают<br/><font point-size="9">[HTTPS]</font>>];
+  widget -> api [label=<свободное время, новая запись<br/><font point-size="9">[HTTPS, JSON]</font>>];
+  web -> api [label=<все операции<br/><font point-size="9">[HTTPS, JSON]</font>>];
+  api -> db [label=<читает и пишет<br/><font point-size="9">[SQL]</font>>];
+  api -> files [label=<сохраняет документы>];
+  api -> notif [label=<события записи<br/><font point-size="9">[очередь]</font>>];
+  api -> integ [label=<запросы обмена>];
+  agg -> integ [label=<записи пациентов<br/><font point-size="9">[API]</font>>];
+  tel -> integ [label=<входящий звонок<br/><font point-size="9">[API]</font>>];
+  integ -> api [label=<запись из агрегатора>];
+  notif -> sms [label=<SMS<br/><font point-size="9">[HTTPS API]</font>>];
+  integ -> egisz [label=<ЭМД<br/><font point-size="9">[защищённый канал]</font>>];
+  integ -> kassa [label=<данные для чека<br/><font point-size="9">[API]</font>>];
+}

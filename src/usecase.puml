@@ -1,0 +1,60 @@
+@startuml usecase
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Пациент" as PAT
+actor "Администратор" as ADM
+actor "Агрегатор" as AGG <<система>>
+actor "SMS-шлюз" as SMS <<система>>
+actor "Врач" as DOC
+actor "Руководитель" as MAN
+actor "ЕГИСЗ" as EGZ <<система>>
+
+rectangle "МИС клиники (облачная, по подписке)" {
+  usecase "Записаться на приём онлайн" as U1
+  usecase "Встать в лист ожидания" as U2
+  usecase "Подтвердить, перенести\nили отменить визит" as U3
+  usecase "Получить подтверждение\nи напоминание" as U4
+  usecase "Занять свободное время" as U5
+  usecase "Записать пациента\nпо телефону" as U6
+  usecase "Позвонить пациенту,\nкоторый не ответил" as U7
+  usecase "Оформить визит:\nприход, договор, оплата" as U8
+  usecase "Просмотреть ЭМК\nи историю визитов" as U9
+  usecase "Заполнить протокол приёма" as U10
+  usecase "Подписать ЭМД\nи передать в ЕГИСЗ" as U11
+  usecase "Настроить графики\nврачей и услуги" as U12
+  usecase "Просмотреть отчёты" as U13
+  usecase "Управлять ролями\nи журналом действий" as U14
+}
+
+PAT -- U1
+PAT -- U2
+PAT -- U3
+PAT -- U4
+AGG -- U1
+SMS -- U4
+ADM -- U6
+ADM -- U7
+ADM -- U8
+
+U9 -- DOC
+U10 -- DOC
+U11 -- DOC
+U11 -- EGZ
+U12 -- MAN
+U13 -- MAN
+U14 -- MAN
+
+U1 ..> U5 : <<include>>
+U3 ..> U5 : <<include>>
+U6 ..> U5 : <<include>>
+U2 ..> U1 : <<extend>>
+
+note bottom of U2
+  extend: подходящего свободного
+  времени нет
+end note
+@enduml

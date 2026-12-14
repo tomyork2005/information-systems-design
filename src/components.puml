@@ -1,0 +1,63 @@
+@startuml components
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam componentStyle uml2
+
+component "Виджет онлайн-записи" as Widget
+component "Веб-приложение МИС" as Web
+component "Агрегаторы" as Agg <<external>>
+
+rectangle "Сервер приложений МИС" <<subsystem>> {
+  component "Запись и расписание" as Book
+  component "Лист ожидания" as Wait
+  component "Пациенты и ЭМК" as Emr
+  component "Уведомления" as Notif
+  component "Отчёты" as Rep
+  component "Безопасность:\nроли и журнал" as Sec
+  component "Интеграции" as Integ
+
+  () "IЗапись" as IBook
+  () "IЛистОжидания" as IWait
+  () "IЭМК" as IEmr
+  () "IУведомления" as INotif
+  () "IОтчёты" as IRep
+  () "IАвторизация" as IAuth
+  () "IЖурнал" as IAudit
+  () "IОбменЕГИСЗ" as IEgisz
+  () "IОбменАгрегаторы" as IAgg
+}
+
+component "SMS-шлюз" as Sms <<external>>
+component "ЕГИСЗ" as Egisz <<external>>
+() "API отправки SMS" as ISms
+() "Сервис приёма ЭМД" as IRemd
+
+IBook -- Book
+IWait -- Wait
+IEmr -- Emr
+INotif -- Notif
+IRep -- Rep
+IAuth -- Sec
+IAudit -- Sec
+IEgisz -- Integ
+IAgg -- Integ
+ISms -- Sms
+IRemd -- Egisz
+
+Widget ..> IBook : use
+Web ..> IBook : use
+Web ..> IEmr : use
+Web ..> IRep : use
+Web ..> IAuth : use
+Agg ..> IAgg : use
+Book ..> IWait : use
+Book ..> INotif : use
+Book ..> IAudit : use
+Wait ..> INotif : use
+Emr ..> IEgisz : use
+Emr ..> IAudit : use
+Integ ..> IBook : use
+Integ ..> IRemd : use
+Notif ..> ISms : use
+@enduml

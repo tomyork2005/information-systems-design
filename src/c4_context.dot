@@ -1,0 +1,33 @@
+digraph C4Context {
+  graph [rankdir=TB];
+  graph [fontname="Liberation Sans", fontsize=12, nodesep=0.6, ranksep=0.9, pad=0.3, bgcolor="white"];
+  node [fontname="Liberation Sans", fontsize=12];
+  edge [fontname="Liberation Sans", fontsize=11, color="#000000", arrowsize=0.8, penwidth=1.1];
+  pat [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Пациент</b><br/><font point-size="10">[Персона]</font><br/><br/>Записывается на приём,<br/>подтверждает или переносит визит>];
+  adm [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Администратор</b><br/><font point-size="10">[Персона]</font><br/><br/>Записывает по телефону,<br/>оформляет визит>];
+  doc [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Врач</b><br/><font point-size="10">[Персона]</font><br/><br/>Ведёт ЭМК,<br/>подписывает документы>];
+  man [shape=box, style="rounded,filled", fillcolor="#d9d9d9", penwidth=1.4, margin="0.2,0.12", label=<<b>Руководитель</b><br/><font point-size="10">[Персона]</font><br/><br/>Настраивает расписание,<br/>смотрит отчёты>];
+  mis [shape=box, style="filled", fillcolor="#ffffff", penwidth=2.6, margin="0.2,0.12", label=<<b>МИС клиники</b><br/><font point-size="10">[Программная система]</font><br/><br/>Онлайн-запись, расписание,<br/>уведомления, ЭМК, отчёты>];
+  site [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Сайт клиники</b><br/><font point-size="10">[Система]</font><br/><br/>В него встроен<br/>виджет записи>];
+  agg [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Агрегаторы</b><br/><font point-size="10">[Система]</font><br/><br/>ПроДокторов,<br/>СберЗдоровье>];
+  sms [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>SMS-шлюз</b><br/><font point-size="10">[Система]</font><br/><br/>Доставляет SMS<br/>пациентам>];
+  egisz [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>ЕГИСЗ</b><br/><font point-size="10">[Система]</font><br/><br/>Принимает электронные<br/>медицинские документы>];
+  kassa [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>Онлайн-касса и ОФД</b><br/><font point-size="10">[Система]</font><br/><br/>Печатает и передаёт<br/>чеки об оплате>];
+  tel [shape=box, style="filled,dashed", fillcolor="#efefef", penwidth=1.4, margin="0.2,0.12", label=<<b>IP-телефония</b><br/><font point-size="10">[Система]</font><br/><br/>Входящие звонки<br/>в регистратуру>];
+  {rank=same; pat; adm; doc; man;}
+  {rank=same; site; agg; tel;}
+  {rank=same; sms; egisz; kassa;}
+  pat -> site [label=<выбирает врача и время>];
+  pat -> agg [label=<записывается>];
+  site -> mis [label=<передаёт запись из виджета<br/><font point-size="9">[HTTPS]</font>>];
+  agg -> mis [label=<получают свободное время, передают записи<br/><font point-size="9">[API]</font>>];
+  adm -> mis [label=<работает в регистратуре<br/><font point-size="9">[браузер]</font>>];
+  doc -> mis [label=<ведёт приём<br/><font point-size="9">[браузер]</font>>];
+  man -> mis [label=<настраивает и смотрит отчёты<br/><font point-size="9">[браузер]</font>>];
+  tel -> mis [label=<показывает карточку звонящего<br/><font point-size="9">[API]</font>>];
+  mis -> sms [label=<отправляет подтверждения и напоминания<br/><font point-size="9">[HTTPS API]</font>>];
+  mis -> egisz [label=<передаёт подписанные ЭМД<br/><font point-size="9">[защищённый канал]</font>>];
+  mis -> kassa [label=<передаёт данные для чека<br/><font point-size="9">[API]</font>>];
+  sms -> pat [label=<доставляет SMS>, style=dashed, constraint=false];
+  legend [shape=plaintext, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td colspan="2"><b>Обозначения</b></td></tr><tr><td bgcolor="#d9d9d9">  </td><td align="left">персона</td></tr><tr><td bgcolor="#ffffff">  </td><td align="left">элемент разрабатываемой системы</td></tr><tr><td bgcolor="#efefef">  </td><td align="left">внешняя система (пунктирная рамка)</td></tr></table>>];
+}

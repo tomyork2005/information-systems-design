@@ -1,0 +1,181 @@
+@startuml class
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 12
+
+abstract class "Сотрудник" as Employee {
+  - id : int
+  - фио : String
+  - логин : String
+  - роль : Роль
+  + войти(логин, пароль) : bool
+}
+
+class "Администратор" as Admin {
+  + записатьПоТелефону(пациент, слот, услуга) : Запись
+  + отметитьПриход(запись) : Визит
+  + принятьОплату(визит, сумма) : Оплата
+}
+
+class "Врач" as Doctor {
+  - сертификатЭП : String
+  + заполнитьПротокол(визит)
+  + подписать(эмд)
+}
+
+class "Руководитель" as Manager {
+  + настроитьСмену(врач, дата, начало, окончание) : Смена
+  + получитьОтчёт(вид, период) : Отчёт
+}
+
+class "Специальность" as Specialty {
+  - название : String
+}
+
+class "Услуга" as Service {
+  - название : String
+  - длительностьМин : int
+  - цена : decimal
+}
+
+class "Пациент" as Patient {
+  - id : int
+  - фио : String
+  - телефон : String
+  - согласиеПДн : DateTime
+  + записаться(слот, услуга) : Запись
+  + встатьВЛистОжидания(услуга, период) : Заявка
+}
+
+class "Смена" as Shift {
+  - дата : Date
+  - начало : Time
+  - окончание : Time
+  - кабинет : String
+  + создатьСлоты(длительностьМин) : List<Слот>
+}
+
+class "Слот" as Slot {
+  - начало : DateTime
+  - окончание : DateTime
+  - статус : СтатусСлота
+  + занять() : bool
+  + освободить()
+}
+
+class "Запись" as Appointment {
+  - канал : КаналЗаписи
+  - статус : СтатусЗаписи
+  - создана : DateTime
+  + подтвердить()
+  + перенести(новыйСлот)
+  + отменить()
+  + отметитьНеявку()
+}
+
+class "Заявка" as Waitlist {
+  - периодС : Date
+  - периодПо : Date
+  - активна : bool
+  + подходитК(слот) : bool
+}
+
+class "Уведомление" as Notification {
+  - вид : ВидУведомления
+  - отправлено : DateTime
+  - ответ : String
+  + отправить(шлюз : IОтправкаSMS)
+}
+
+class "Визит" as Visit {
+  - времяПрихода : DateTime
+  - номерДоговора : String
+  - диагнозМКБ10 : String
+  - назначения : String
+  + сформироватьЭМД(вид) : ЭМД
+}
+
+class "ЭМД" as EMD {
+  - вид : String
+  - подписан : DateTime
+  - статусЕГИСЗ : String
+  + передатьВЕГИСЗ(шлюз : IЕГИСЗ)
+}
+
+class "Оплата" as Payment {
+  - сумма : decimal
+  - способ : String
+  - номерЧека : String
+}
+
+class "СервисЗаписи" as Booking <<service>> {
+  + свободныеСлоты(врач, услуга, период) : List<Слот>
+  + создатьЗапись(пациент, слот, услуга, канал) : Запись
+  + обработатьОтвет(запись, ответ)
+  + предложитьЛистуОжидания(слот)
+}
+
+class "ШаблоныSMS" as SmsTemplates <<utility>> {
+  + подтверждение(запись) : String {static}
+  + напоминание(запись) : String {static}
+}
+
+interface "IОтправкаSMS" as ISms {
+  + отправить(телефон, текст) : СтатусДоставки
+}
+
+class "АдаптерSMSшлюза" as SmsAdapter {
+  - адресAPI : String
+  + отправить(телефон, текст) : СтатусДоставки
+}
+
+interface "IЕГИСЗ" as IEgisz {
+  + передать(эмд) : String
+}
+
+class "АдаптерЕГИСЗ" as EgiszAdapter {
+  - сертификатОрганизации : String
+  + передать(эмд) : String
+}
+
+enum "СтатусЗаписи" as Status {
+  СОЗДАНА
+  ПОДТВЕРЖДЕНА
+  ОТМЕНЕНА
+  ПРИШЁЛ
+  НЕЯВКА
+}
+
+enum "КаналЗаписи" as Channel {
+  САЙТ
+  АГРЕГАТОР
+  ТЕЛЕФОН
+}
+
+Employee <|-- Admin
+Employee <|-- Doctor
+Employee <|-- Manager
+Specialty "1" o-- "1..*" Service : включает
+Doctor "0..*" --> "1" Specialty
+Doctor "1" --> "0..*" Shift : работает
+Shift "1" *-- "1..*" Slot : делится на
+Slot "1" -- "0..1" Appointment : активная запись
+Patient "1" --> "0..*" Appointment : записывается
+Service "1" -- "0..*" Appointment
+Appointment "1" *-- "0..*" Notification
+Appointment "1" -- "0..1" Visit
+Visit "1" *-- "0..*" EMD
+Visit "1" -- "0..*" Payment
+Patient "1" --> "0..*" Waitlist : подаёт
+Waitlist "0..1" -- "0..*" Notification : предложение
+Appointment ..> Status
+Appointment ..> Channel
+Booking ..> Slot : <<use>>
+Booking ..> Appointment : <<create>>
+Notification ..> ISms : <<use>>
+Notification ..> SmsTemplates : <<use>>
+EMD ..> IEgisz : <<use>>
+SmsAdapter ..|> ISms
+EgiszAdapter ..|> IEgisz
+@enduml

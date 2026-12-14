@@ -1,0 +1,170 @@
+@startuml erd
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 12
+hide circle
+
+entity "Роль" as ROLE {
+  * id : int <<PK>>
+  --
+  name : varchar (название)
+  permissions : text (права доступа)
+}
+
+entity "Сотрудник" as EMPLOYEE {
+  * id : int <<PK>>
+  --
+  role_id : int <<FK>>
+  full_name : varchar (ФИО)
+  login : varchar (логин)
+  is_active : bool (активен)
+}
+
+entity "Журнал действий" as AUDIT_LOG {
+  * id : bigint <<PK>>
+  --
+  employee_id : int <<FK>>
+  action_at : timestamp (когда)
+  action : varchar (что сделал)
+  object_type : varchar (тип объекта)
+  object_id : bigint (объект)
+}
+
+entity "Специальность" as SPECIALTY {
+  * id : int <<PK>>
+  --
+  name : varchar (название)
+}
+
+entity "Врач" as DOCTOR {
+  * id : int <<PK>>
+  --
+  employee_id : int <<FK>>
+  specialty_id : int <<FK>>
+  sign_cert : varchar (сертификат электронной подписи)
+}
+
+entity "Услуга" as SERVICE {
+  * id : int <<PK>>
+  --
+  specialty_id : int <<FK>>
+  name : varchar (название)
+  duration_min : int (длительность, мин)
+  price : numeric (цена)
+}
+
+entity "Смена врача" as SHIFT {
+  * id : int <<PK>>
+  --
+  doctor_id : int <<FK>>
+  work_date : date (дата)
+  start_time : time (начало)
+  end_time : time (окончание)
+  room : varchar (кабинет)
+}
+
+entity "Слот" as SLOT {
+  * id : bigint <<PK>>
+  --
+  shift_id : int <<FK>>
+  starts_at : timestamp (начало)
+  ends_at : timestamp (окончание)
+  status : varchar (свободен, занят, закрыт)
+}
+
+entity "Пациент" as PATIENT {
+  * id : int <<PK>>
+  --
+  full_name : varchar (ФИО)
+  birth_date : date (дата рождения)
+  phone : varchar (телефон)
+  email : varchar (e-mail)
+  pd_consent_at : timestamp (согласие на обработку ПДн)
+  sms_consent : bool (согласие на SMS)
+}
+
+entity "Запись" as APPOINTMENT {
+  * id : bigint <<PK>>
+  --
+  patient_id : int <<FK>>
+  slot_id : bigint <<FK>> (уникален среди активных записей)
+  service_id : int <<FK>>
+  created_by : int <<FK>> (сотрудник, если записал администратор)
+  channel : varchar (сайт, агрегатор, телефон)
+  status : varchar (создана, подтверждена, отменена, пришёл, неявка)
+  created_at : timestamp (когда создана)
+}
+
+entity "Заявка в листе ожидания" as WAITLIST {
+  * id : bigint <<PK>>
+  --
+  patient_id : int <<FK>>
+  doctor_id : int <<FK>> (может быть пустым)
+  service_id : int <<FK>>
+  date_from : date (желаемый период с)
+  date_to : date (по)
+  status : varchar (активна, закрыта)
+}
+
+entity "Уведомление" as NOTIFICATION {
+  * id : bigint <<PK>>
+  --
+  appointment_id : bigint <<FK>>
+  waitlist_id : bigint <<FK>>
+  kind : varchar (подтверждение, напоминание, предложение)
+  sent_at : timestamp (отправлено)
+  delivery_status : varchar (статус доставки)
+  reply : varchar (подтвердил, перенёс, отменил, нет ответа)
+}
+
+entity "Визит" as VISIT {
+  * id : bigint <<PK>>
+  --
+  appointment_id : bigint <<FK>> (одна запись)
+  arrived_at : timestamp (время прихода)
+  contract_no : varchar (номер договора)
+  complaints : text (жалобы)
+  diagnosis_icd10 : varchar (диагноз по МКБ-10)
+  prescriptions : text (назначения)
+}
+
+entity "Электронный медицинский документ" as EMD {
+  * id : bigint <<PK>>
+  --
+  visit_id : bigint <<FK>>
+  doc_type : varchar (вид документа)
+  signed_at : timestamp (подписан)
+  egisz_status : varchar (статус передачи в ЕГИСЗ)
+  egisz_reg_no : varchar (регистрационный номер)
+}
+
+entity "Оплата" as PAYMENT {
+  * id : bigint <<PK>>
+  --
+  visit_id : bigint <<FK>>
+  amount : numeric (сумма)
+  method : varchar (наличные, карта)
+  receipt_no : varchar (номер чека)
+  paid_at : timestamp (время оплаты)
+}
+
+ROLE ||--o{ EMPLOYEE : назначена
+EMPLOYEE ||--o{ AUDIT_LOG : оставляет
+EMPLOYEE ||--o| DOCTOR : работает врачом
+SPECIALTY ||--o{ DOCTOR : имеет
+SPECIALTY ||--o{ SERVICE : включает
+DOCTOR ||--o{ SHIFT : работает в
+SHIFT ||--|{ SLOT : делится на
+SLOT ||--o{ APPOINTMENT : занят
+PATIENT ||--o{ APPOINTMENT : записывается
+SERVICE ||--o{ APPOINTMENT : оказывается
+EMPLOYEE |o--o{ APPOINTMENT : создаёт
+PATIENT ||--o{ WAITLIST : подаёт
+SERVICE ||--o{ WAITLIST : нужна
+DOCTOR |o--o{ WAITLIST : выбран
+APPOINTMENT |o--o{ NOTIFICATION : сопровождается
+WAITLIST |o--o{ NOTIFICATION : получает предложение
+APPOINTMENT ||--o| VISIT : завершается
+VISIT ||--o{ EMD : оформляется
+VISIT ||--o{ PAYMENT : оплачивается
+@enduml

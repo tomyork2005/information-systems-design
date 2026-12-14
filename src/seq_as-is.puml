@@ -1,0 +1,46 @@
+@startuml seq_as-is
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Пациент" as P
+actor "Администратор" as A
+participant "Excel-таблица\nрасписания" as X
+
+P -> A : Звонок: записаться к врачу
+alt линия занята
+  note over P, A : Звонок пропущен и нигде не записан,\nпациент перезванивает или уходит
+else администратор ответил
+  activate A
+  A -> X : Открыть лист врача, найти пустые строки
+  activate X
+  X --> A : Свободное время на момент просмотра
+  deactivate X
+  A -> P : Предложить время и цену
+  P --> A : Согласиться на время
+  A -> X : Вписать ФИО, телефон и услугу в строку
+  note right of X : Эту же строку в это время\nможет занять другой администратор:\nпроверки нет
+  A --> P : Подтвердить время на словах
+  deactivate A
+end
+
+== Накануне приёма ==
+
+A -> X : Выписать записи на завтра
+activate A
+loop пока есть время на обзвон
+  A -> P : Звонок-напоминание
+  alt пациент ответил
+    P --> A : Придёт, отменяет или переносит
+    opt отмена или перенос
+      A -> X : Удалить или перенести строку
+      note right of X : Освободившееся время\nникому не предлагают
+    end
+  else не дозвонился
+    note over A : Визит остаётся без подтверждения
+  end
+end
+deactivate A
+@enduml

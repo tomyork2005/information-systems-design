@@ -1,0 +1,68 @@
+@startuml seq_to-be
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Пациент" as P
+participant "Виджет записи\nна сайте" as W
+participant "Сервис записи\nМИС" as S
+database "База данных\nМИС" as D
+participant "Сервис уведомлений\nМИС" as N
+participant "SMS-шлюз" as G
+
+P -> W : Выбрать специальность, врача и услугу
+activate W
+W -> S : Запросить свободные слоты\n(врач, услуга, период)
+activate S
+S -> D : Найти слоты со статусом «свободен»
+D --> S : Список слотов
+S --> W : Свободное время
+deactivate S
+P -> W : Выбрать время, ввести ФИО и телефон,\nдать согласие на обработку ПДн
+W -> S : Создать запись\n(слот, пациент, услуга, канал «сайт»)
+activate S
+S -> D : Занять слот, только если он свободен\n(одна транзакция)
+alt слот занят этой транзакцией
+  D --> S : Слот занят, запись сохранена
+  S -> N : Запись создана
+  activate N
+  N -> G : SMS-подтверждение
+  G --> P : SMS: дата, время, адрес
+  deactivate N
+  S --> W : Запись подтверждена
+  W --> P : Показать подтверждение
+else слот уже занят другим пациентом
+  D --> S : Ни одна строка не изменена
+  S --> W : Время уже занято
+  W --> P : Предложить выбрать другое время
+end
+deactivate S
+deactivate W
+
+== За 24 часа до приёма ==
+
+N -> G : Напоминание со ссылками\n«Подтвердить» и «Перенести»
+activate N
+G --> P : SMS-напоминание
+deactivate N
+alt пациент подтвердил
+  P -> S : Ссылка «Подтвердить»
+  activate S
+  S -> D : Статус записи «подтверждена»
+  deactivate S
+else пациент отменил или перенёс
+  P -> S : Ссылка «Перенести» или «Отменить»
+  activate S
+  S -> D : Освободить слот, отменить запись
+  S -> N : Предложить слот листу ожидания
+  activate N
+  N -> G : SMS пациентам из листа ожидания
+  deactivate N
+  deactivate S
+else ответа нет 3 часа
+  N -> S : Нет ответа
+  note right of S : МИС ставит администратору\nзадачу позвонить пациенту
+end
+@enduml
